@@ -617,3 +617,88 @@ button.button {
     padding: 28px 22px;
   }
 }
+
+/* ─── Hero lead form (Dec 2026): "Review My Relocation Case" always visible
+   on the right of the hero; stacks under the CTAs on smaller screens. ───── */
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 400px);
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.hero-layout .hero-main h1 {
+  font-size: clamp(2.7rem, 4.6vw, 4.35rem);
+}
+
+.hero-lead {
+  position: relative;
+  border-top: 3px solid var(--gold);
+  background: var(--ivory);
+  color: var(--navy);
+  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .55);
+}
+
+.hero-lead .lead-form,
+.hero-lead .lead-success {
+  padding: 30px 30px 26px;
+  background: transparent;
+}
+
+.hero-lead .lead-title {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.hero-lead .lead-intro,
+.hero-lead .lead-success p:last-child {
+  margin: 0 0 22px;
+  color: #52616b;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.hero-lead label {
+  margin-bottom: 16px;
+}
+
+.hero-lead [hidden] {
+  display: none !important;
+}
+
+.js .hero-lead {
+  animation: rise 1.1s var(--ease-out) .5s both;
+}
+
+@media (max-width: 1000px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 3rem;
+  }
+
+  .hero-lead {
+    width: 100%;
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-layout .hero-main h1 {
+    font-size: clamp(2.45rem, 11.7vw, 3.7rem);
+  }
+
+  .hero-lead .lead-form,
+  .hero-lead .lead-success {
+    padding: 26px 22px 22px;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero-layout .hero-main h1 {
+    font-size: 2.4rem;
+  }
+}

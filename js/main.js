@@ -79,7 +79,67 @@ document.addEventListener('click', event => {
   });
 }, true);
 
-// ─── Lead forms (modal) ─────────────────────────────────────────────────────
+// ─── Lead forms ─────────────────────────────────────────────────────────────
+// Shared submit for every lead form (modal and hero): validates, posts to
+// /api/consultation-lead and reports the result to the dataLayer.
+// Resolves true when the lead was accepted.
+const sendLead = async (form, formId, ctaId) => {
+  const status = form.querySelector('.lead-status');
+  const submit = form.querySelector('[type="submit"]');
+  const data = Object.fromEntries(new FormData(form));
+  if (!data.fullName.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email.trim())) {
+    status.textContent = 'Please enter your full name and a valid email.';
+    return false;
+  }
+  const params = new URLSearchParams(location.search);
+  const payload = {
+    ...data,
+    fullName: data.fullName.trim(),
+    email: data.email.trim(),
+    phone: data.phone?.trim() || undefined,
+    pageUrl: location.href,
+    utmSource: params.get('utm_source') || undefined,
+    utmMedium: params.get('utm_medium') || undefined,
+    utmCampaign: params.get('utm_campaign') || undefined,
+  };
+  submit.disabled = true;
+  status.textContent = 'Sending…';
+  try {
+    const res = await fetch('/api/consultation-lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.ok) throw new Error(json.error || 'Something went wrong. Please try again.');
+    // No personal data in the dataLayer — only which form converted.
+    track('lead_form_submit', { form_id: formId, cta_id: ctaId });
+    form.reset();
+    status.textContent = '';
+    return true;
+  } catch (err) {
+    status.textContent = err.message;
+    track('lead_form_error', { form_id: formId, cta_id: ctaId });
+    return false;
+  } finally {
+    submit.disabled = false;
+  }
+};
+
+// Hero form: always visible, same endpoint and payload as the modal.
+const heroLeadForm = document.querySelector('#hero-lead-form');
+if (heroLeadForm) {
+  const heroSuccess = heroLeadForm.parentElement.querySelector('.lead-success');
+  heroLeadForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (await sendLead(heroLeadForm, heroLeadForm.elements.namedItem('form').value, 'hero-form')) {
+      heroLeadForm.hidden = true;
+      heroSuccess.hidden = false;
+    }
+  });
+}
+
+// Modal forms opened from the section CTAs.
 const LEAD_FORMS = {
   'review-case': {
     title: 'Review My Relocation Case',
@@ -97,7 +157,6 @@ const leadForm = document.querySelector('#lead-form');
 if (leadDialog && leadForm && typeof leadDialog.showModal === 'function') {
   const success = leadDialog.querySelector('.lead-success');
   const status = leadForm.querySelector('.lead-status');
-  const submit = leadForm.querySelector('[type="submit"]');
   const phoneLabel = leadForm.querySelector('.lead-phone');
   let currentForm = 'review-case';
   let currentCta = '';
@@ -130,42 +189,9 @@ if (leadDialog && leadForm && typeof leadDialog.showModal === 'function') {
 
   leadForm.addEventListener('submit', async event => {
     event.preventDefault();
-    const data = Object.fromEntries(new FormData(leadForm));
-    if (!data.fullName.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email.trim())) {
-      status.textContent = 'Please enter your full name and a valid email.';
-      return;
-    }
-    const params = new URLSearchParams(location.search);
-    const payload = {
-      ...data,
-      fullName: data.fullName.trim(),
-      email: data.email.trim(),
-      phone: data.phone?.trim() || undefined,
-      pageUrl: location.href,
-      utmSource: params.get('utm_source') || undefined,
-      utmMedium: params.get('utm_medium') || undefined,
-      utmCampaign: params.get('utm_campaign') || undefined,
-    };
-    submit.disabled = true;
-    status.textContent = 'Sending…';
-    try {
-      const res = await fetch('/api/consultation-lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok || !json.ok) throw new Error(json.error || 'Something went wrong. Please try again.');
-      // No personal data in the dataLayer — only which form converted.
-      track('lead_form_submit', { form_id: currentForm, cta_id: currentCta });
-      leadForm.reset();
+    if (await sendLead(leadForm, currentForm, currentCta)) {
       leadForm.hidden = true;
       success.hidden = false;
-    } catch (err) {
-      status.textContent = err.message;
-      track('lead_form_error', { form_id: currentForm, cta_id: currentCta });
-    } finally {
-      submit.disabled = false;
     }
   });
 }
