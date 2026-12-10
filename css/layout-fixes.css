@@ -182,6 +182,19 @@
   font-size: clamp(2rem, 3vw, 3rem);
 }
 
+/* The monogram box previously held a decorative SVG sized at 78%; a real
+   headshot needs to fill the box edge-to-edge instead. */
+.monogram {
+  overflow: hidden;
+}
+
+.monogram img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
 .leadership .button,
 .fit-grid > div > .button {
   margin-top: 14px;
@@ -224,5 +237,383 @@
 
   .footer-wrap {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Urgency countdown banner — sits above the sticky header, same alert
+   gradient and structure as the main site's TopRibbon. */
+.urgency-banner {
+  border-bottom: 1px solid rgba(154, 52, 18, .6);
+  background: linear-gradient(90deg, #b03a0e, #d2470b, #b03a0e);
+  color: var(--ivory);
+}
+
+.urgency-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 24px;
+  padding: 10px 0;
+  text-align: center;
+}
+
+.urgency-banner-text {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+
+.urgency-banner-days {
+  margin-right: 8px;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.urgency-banner-cta {
+  flex: 0 0 auto;
+  background: var(--ivory);
+  color: #9a3412;
+  padding: 9px 18px;
+  font-size: 10px;
+}
+
+/* Hero WhatsApp shortcut, next to the main booking CTA. */
+.hero-wa {
+  gap: 10px;
+  background: #25d366;
+  color: #fff;
+}
+
+.hero-wa:hover {
+  background: #1ebe5b;
+}
+
+.hero-actions {
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 14px;
+}
+
+/* WhatsApp: floating shortcut, kept below the Brevo popup (same as the
+   /property-in-puerto-rico landing). */
+.whatsapp-float {
+  position: fixed;
+  z-index: 9;
+  right: 24px;
+  bottom: 24px;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 14px 30px -12px rgba(11, 29, 43, .55);
+  transition: transform .4s var(--ease-out), box-shadow .4s ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 18px 34px -12px rgba(11, 29, 43, .6);
+}
+
+.whatsapp-float:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.js .whatsapp-float {
+  animation: rise .9s var(--ease-out) 1.2s both;
+}
+
+@media (max-width: 760px) {
+  .urgency-banner-inner {
+    padding: 12px 0;
+  }
+
+  .urgency-banner-text {
+    font-size: 11px;
+  }
+
+  .whatsapp-float {
+    right: 16px;
+    bottom: 16px;
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* "How It Works" 4-step section — same numbered-article pattern as
+   .service-grid, sized for a light section instead of section-dark. */
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 55px;
+  border-top: 1px solid var(--line);
+}
+
+.how-grid article {
+  padding: 28px 24px 0 0;
+  min-height: 230px;
+  border-right: 1px solid var(--line);
+}
+
+.how-grid article + article {
+  padding-left: 24px;
+}
+
+.how-grid article:last-child {
+  border-right: 0;
+}
+
+.how-grid span {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: .14em;
+}
+
+.how-grid h3 {
+  margin: 20px 0 12px;
+  font-size: 22px;
+}
+
+.how-grid p {
+  max-width: 260px;
+  color: #52616b;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .how-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .how-grid article:nth-child(2) {
+    border-right: 0;
+  }
+
+  .how-grid article:nth-child(3) {
+    padding-left: 0;
+  }
+}
+
+/* Compliance section reuses .point-list on a dark background; the shared
+   rule's navy/slate colors were tuned for light sections only. */
+#compliance-matters .point-list {
+  border-top-color: rgba(216, 196, 155, .35);
+}
+
+#compliance-matters .point-list li {
+  border-bottom-color: rgba(216, 196, 155, .35);
+  color: rgba(247, 244, 236, .72);
+}
+
+#compliance-matters .point-list strong {
+  color: var(--gold-pale);
+}
+
+@media (max-width: 760px) {
+  .how-grid {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+  }
+
+  .how-grid article,
+  .how-grid article + article {
+    min-height: auto;
+    padding: 25px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .how-grid article:last-child {
+    border-bottom: 0;
+  }
+}
+/* ─── CTA groups (Nov 2026): paired buttons per section ─────────────────── */
+button.button {
+  font-family: var(--sans);
+  cursor: pointer;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.capital .cta-row {
+  margin-top: 17px;
+}
+
+.capital .cta-row .button {
+  margin-top: 0;
+}
+
+.button.outline {
+  border-color: var(--navy);
+  background: transparent;
+  color: var(--navy);
+}
+
+.button.outline:hover {
+  background: var(--navy);
+  color: var(--ivory);
+}
+
+.button.outline-light {
+  border-color: rgba(247, 244, 236, .55);
+  background: transparent;
+  color: var(--ivory);
+}
+
+.button.outline-light:hover {
+  border-color: var(--ivory);
+  background: rgba(247, 244, 236, .08);
+}
+
+.direct-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.direct-line-label {
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.direct-line .button {
+  padding: 14px 18px;
+}
+
+.approach-cta {
+  margin-top: 48px;
+}
+
+.booking-panel .button + .button {
+  margin-top: 12px;
+}
+
+/* .consult-form .button strips borders; outline buttons need theirs back. */
+.consult-form .button.outline {
+  border: 1px solid var(--navy);
+}
+
+.booking-panel .button {
+  min-width: 300px;
+}
+
+.myths-cta .cta-row {
+  flex-direction: column;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+/* ─── Lead form modal ───────────────────────────────────────────────────── */
+.lead-dialog {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 0;
+  border-top: 3px solid var(--gold);
+  background: var(--ivory);
+  color: var(--navy);
+  box-shadow: 0 30px 80px rgba(11, 29, 43, .35);
+}
+
+.lead-dialog::backdrop {
+  background: rgba(11, 29, 43, .6);
+}
+
+.lead-dialog .lead-form,
+.lead-dialog .lead-success {
+  padding: 36px;
+}
+
+.lead-dialog-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lead-eyebrow {
+  margin: 0 0 12px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.lead-dialog h3 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.lead-intro,
+.lead-success p {
+  margin: 0 0 24px;
+  color: #52616b;
+  font-size: 14px;
+}
+
+.lead-dialog [hidden] {
+  display: none !important;
+}
+
+.lead-hp {
+  position: absolute !important;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.lead-status {
+  min-height: 1.4em;
+  margin: 0 0 6px;
+  color: #a5372a;
+  font-size: 13px;
+}
+
+.lead-form [type="submit"]:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+@media (max-width: 760px) {
+  .cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .direct-line .button {
+    flex: 1;
+  }
+
+  .booking-panel .button {
+    min-width: 0;
+  }
+
+  .lead-dialog .lead-form,
+  .lead-dialog .lead-success {
+    padding: 28px 22px;
   }
 }
